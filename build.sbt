@@ -2,7 +2,7 @@ import sbtwelcome.*
 
 organization        := "com.github.simy4"
 version             := "0.1.0"
-scalaVersion        := "3.9.0"
+scalaVersion        := "3.10.1"
 Global / cancelable := true
 
 lazy val root = project

@@ -22,8 +22,8 @@ object Day3:
         case 0L => Seq(Coord(0L, 0L))
         case n  =>
           (-n + 1 to n).map(Coord(n, _)) ++
-            ((n - 1) to (-n, -1)).map(Coord(_, n)) ++
-            ((n - 1) to (-n, -1)).map(Coord(-n, _)) ++
+            ((n - 1) to -n by -1).map(Coord(_, n)) ++
+            ((n - 1) to -n by -1).map(Coord(-n, _)) ++
             ((-n + 1) to n).map(Coord(_, -n))
       .tail
       .scanLeft(Map(Coord(0L, 0L) -> 1)): (acc, coord) =>
