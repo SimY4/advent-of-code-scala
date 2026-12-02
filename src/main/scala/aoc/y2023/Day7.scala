@@ -71,7 +71,7 @@ object Day7:
       .sum
 
   def solve2(input: String): Int =
-    given Ordering[Card] with
+    given Ordering[Card]:
       def compare(x: Card, y: Card): Int = (x, y) match
         case (Card.J, Card.J) => 0
         case (Card.J, _)      => -1

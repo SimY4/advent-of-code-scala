@@ -2,7 +2,7 @@ package aoc.y2021
 
 object Day14:
   def solve(input: String): Int =
-    val template = input.linesIterator.next.toVector
+    val template = input.linesIterator.next().toVector
     val pairs    = input.linesIterator
       .drop(2)
       .map:
@@ -25,7 +25,7 @@ object Day14:
     counts.values.max - counts.values.min
 
   def solve2(input: String): Long =
-    val template = input.linesIterator.next.toVector
+    val template = input.linesIterator.next().toVector
     val pairs    = input.linesIterator
       .drop(2)
       .map:

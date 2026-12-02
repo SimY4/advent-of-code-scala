@@ -12,7 +12,7 @@ object Day20:
       .split(System.lineSeparator * 2)
       .map: tile =>
         Tile(
-          "\\d+".r.findFirstIn(tile.linesIterator.next).map(_.toInt).get,
+          "\\d+".r.findFirstIn(tile.linesIterator.next()).map(_.toInt).get,
           tile.linesIterator.drop(1).map(_.toArray).toArray
         )
       .toVector

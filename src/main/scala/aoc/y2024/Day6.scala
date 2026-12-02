@@ -14,7 +14,7 @@ object Day6:
       (line, y) <- str.linesIterator.zipWithIndex
       x         <- line.indices
       if line.charAt(x) == '^'
-    yield Coord(x, y)).next
+    yield Coord(x, y)).next()
     (field, guard)
 
   private def path(guard: Coord, direction: Direction, field: Set[Coord]): Iterator[(Coord, Direction)] =

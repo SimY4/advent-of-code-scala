@@ -14,7 +14,7 @@ object Day13:
     val fold = snd.linesIterator
       .map:
         case s"fold along $c=$n" => c -> n.toLong
-      .next
+      .next()
 
     fold
       .match

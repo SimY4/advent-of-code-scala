@@ -10,7 +10,7 @@ object Day9:
           slide.init.exists: y =>
             x + y == slide.last
         Option.when(!exists)(slide.last)
-      .next
+      .next()
 
   def solve2(input: String): Option[Long] =
     val n = solve(input)

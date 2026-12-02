@@ -5,7 +5,7 @@ import scala.annotation.tailrec
 
 object Day3:
   def solve(input: String): Int =
-    val (r, e) = (0 until input.linesIterator.next.length)
+    val (r, e) = (0 until input.linesIterator.next().length)
       .foldLeft(0 -> 0):
         case ((r, e), i) =>
           val (n, _) = input.linesIterator

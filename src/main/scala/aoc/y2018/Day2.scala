@@ -21,7 +21,7 @@ object Day2:
           case ((l, r), i) if l != r => i
       if indexes.size == 1
       index <- indexes.headOption
-    yield line1.substring(0, index) + line1.substring(index + 1)).next
+    yield line1.substring(0, index) + line1.substring(index + 1)).next()
 
   val input = """uqcipadzntnheslgvjjozmkfyr
                 |uqcipadzwtnhexlzvxjobmkfkr

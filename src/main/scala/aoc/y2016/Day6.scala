@@ -3,7 +3,7 @@ package aoc.y2016
 object Day6:
   def solve(input: String): String =
     (for
-      i <- 0 until input.linesIterator.next.length
+      i <- 0 until input.linesIterator.next().length
       (ch, _) = input.linesIterator
         .map(_.charAt(i))
         .toList
@@ -13,7 +13,7 @@ object Day6:
 
   def solve2(input: String): String =
     (for
-      i <- 0 until input.linesIterator.next.length
+      i <- 0 until input.linesIterator.next().length
       (ch, _) = input.linesIterator
         .map(_.charAt(i))
         .toList

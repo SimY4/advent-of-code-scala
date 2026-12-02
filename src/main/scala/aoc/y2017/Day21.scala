@@ -39,7 +39,7 @@ object Day21:
 
   def solve(input: String, n: Int = 5): Int =
     val rules = input.linesIterator.flatMap(parseLine).toMap
-    Iterator.iterate(start)(process(_, rules)).drop(n).next.map(_.count(_ == '#')).sum
+    Iterator.iterate(start)(process(_, rules)).drop(n).next().map(_.count(_ == '#')).sum
 
   def solve2(input: String): Int = solve(input, 18)
 
