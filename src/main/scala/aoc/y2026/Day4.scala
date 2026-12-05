@@ -18,20 +18,7 @@ object Day4:
               .isDefined
       .sum
 
-  def solve2(input: String): Option[Int] =
-    val barCode = input.linesIterator.mkString
-    (1 to barCode.size)
-      .find: i =>
-        barCode
-          .grouped(i)
-          .foldLeft(Some("?" * i): Option[String]): (acc, group) =>
-            acc.flatMap:
-              _.zip(group)
-                .foldLeft(Some(""): Option[String]):
-                  case (acc, (l, r)) =>
-                    acc.flatMap: prefix =>
-                      Option.when(l == '?' || r == '?' || r == l)(prefix + (if l == '?' then r else l))
-          .isDefined
+  def solve2(input: String): Int = solve(input.linesIterator.mkString)
 
   val input: String              =
     """y??
