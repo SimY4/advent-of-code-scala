@@ -13,7 +13,7 @@ object Day24:
       i     <- Iterator.range(tooBig.size, tooSmall.size)
       group <- weights.combinations(i)
       if group.sum == maxWeight
-    yield group.product).next
+    yield group.product).next()
 
   def solve2(input: String): Long = solve(input, 4)
 

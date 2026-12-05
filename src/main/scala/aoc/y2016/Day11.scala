@@ -40,7 +40,7 @@ object Day11:
         a = onThisFloor(i)
         b = onThisFloor(j)
         if canGoInElevator(a, b)
-      yield Set(a, b)).sortBy(_.size)(Ordering[Int].reverse)
+      yield Set(a, b)).sortBy(_.size)(using Ordering[Int].reverse)
 
       def getStates(newFloor: Int, moves: Seq[Set[Facility]]): Seq[State] =
         for

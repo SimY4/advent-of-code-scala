@@ -12,8 +12,8 @@ object Day4:
       .mapValues(_.size)
       .toSeq
       .sorted(
-        Ordering
-          .by[(Char, Int), Int]((_, n) => n)(Ordering[Int].reverse)
+        using Ordering
+          .by[(Char, Int), Int]((_, n) => n)(using Ordering[Int].reverse)
           .orElse(Ordering.by[(Char, Int), Char]((ch, _) => ch))
       )
       .take(5)
@@ -42,7 +42,7 @@ object Day4:
               .drop(id.toInt)
               .head
         .startsWith("northpole")
-    yield id).next
+    yield id).next()
 
   val input = """vxupkizork-sgmtkzoi-pkrrehkgt-zxgototm-644[kotgr]
                 |mbiyqoxsm-pvygob-nocsqx-900[obmqs]

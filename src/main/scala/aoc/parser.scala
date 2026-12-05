@@ -1,5 +1,7 @@
 package aoc
 
+import scala.annotation.targetName
+
 private opaque type Parser[+A] = String => Option[(A, String)]
 
 private object Parser:
@@ -10,13 +12,11 @@ private object Parser:
     yield (head, input.tail)
 
   def literal(literal: String): Parser[String] = input =>
-    if input.startsWith(literal) then Some(literal, input.substring(literal.length))
-    else None
+    Option.when(input.startsWith(literal))(literal, input.substring(literal.length))
 
   def span(p: Char => Boolean): Parser[String] = input =>
-    val matches = input.takeWhile(p)
-    if matches.isEmpty then None
-    else Some(matches, input.substring(matches.length))
+    val (matches, rest) = input.span(p)
+    Option.unless(matches.isEmpty)(matches, input.substring(matches.length))
 
   val any: Parser[Char] = input => input.headOption.map((_, input.tail))
 
@@ -46,15 +46,19 @@ private object Parser:
         case Some(res, rem) => sys.error(s"parsed string didn't match. parsed: $res, rest: '$rem'")
         case None           => sys.error("parsed string didn't match.")
 
+    @targetName("or")
     def <|>(other: => Parser[A]): Parser[A] = input => p(input).orElse(other(input))
 
+    @targetName("zip")
     def <*>[B](other: => Parser[B]): Parser[(A, B)] =
       p.andThen: op =>
         op.flatMap: (a, rest) =>
           other(rest).map((b, rest2) => ((a, b), rest2))
 
+    @targetName("zipLeft")
     def <*(other: => Parser[Any]): Parser[A] =
       (p <*> other).map(_(0))
 
+    @targetName("zipRight")
     def *>[B](other: => Parser[B]): Parser[B] =
       (p <*> other).map(_(1))
