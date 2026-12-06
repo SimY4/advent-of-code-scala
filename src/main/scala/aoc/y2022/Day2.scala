@@ -19,14 +19,14 @@ object Day2:
   def solve(input: String): Int =
     input.linesIterator
       .map: line =>
-        line.split(" ").map(RPS(_)).toList match
+        line.split(" ").map(RPS(_)).toList.runtimeChecked match
           case p1 :: p2 :: Nil => p1.round(p2)
       .sum
 
   def solve2(input: String): Int =
     input.linesIterator
       .map: line =>
-        line.split(" ").map(RPS(_)).toList match
+        line.split(" ").map(RPS(_)).toList.runtimeChecked match
           case p1 :: Rock :: Nil     => p1.round(RPS.fromOrdinal((p1.ordinal + 3 - 1) % 3))
           case p1 :: Paper :: Nil    => p1.round(p1)
           case p1 :: Scissors :: Nil => p1.round(RPS.fromOrdinal((p1.ordinal + 1) % 3))

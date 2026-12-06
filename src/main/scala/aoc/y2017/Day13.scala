@@ -4,7 +4,7 @@ object Day13:
   def solve(input: String): Int =
     val config = input.linesIterator
       .map: line =>
-        "\\d+".r.findAllIn(line).map(_.toInt).toList match
+        "\\d+".r.findAllIn(line).map(_.toInt).toList.runtimeChecked match
           case i :: n :: _ => i -> n
       .toMap
 
@@ -25,7 +25,7 @@ object Day13:
   def solve2(input: String): Int =
     val config = input.linesIterator
       .map: line =>
-        "\\d+".r.findAllIn(line).map(_.toInt).toList match
+        "\\d+".r.findAllIn(line).map(_.toInt).toList.runtimeChecked match
           case i :: n :: _ => i -> n
       .toMap
 

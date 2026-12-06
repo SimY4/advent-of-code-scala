@@ -2,7 +2,7 @@ package aoc.y2019
 
 object Day4:
   def solve(input: String): Int =
-    val min :: max :: Nil = "\\d+".r.findAllIn(input).map(_.toInt).toList
+    val min :: max :: Nil = "\\d+".r.findAllIn(input).map(_.toInt).toList.runtimeChecked
     (for
       pass <- min to max
       passDigits = pass.toString.map(_.asDigit)
@@ -11,7 +11,7 @@ object Day4:
     yield pass).size
 
   def solve2(input: String): Int =
-    val min :: max :: Nil = "\\d+".r.findAllIn(input).map(_.toInt).toList
+    val min :: max :: Nil = "\\d+".r.findAllIn(input).map(_.toInt).toList.runtimeChecked
     (for
       pass <- min to max
       passDigits = pass.toString.map(_.asDigit)

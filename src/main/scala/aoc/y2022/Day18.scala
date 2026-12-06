@@ -14,13 +14,13 @@ object Day18:
 
   def solve(input: String): Int =
     area(input.linesIterator.map { line =>
-      "\\d+".r.findAllIn(line).map(_.toInt).toList match
+      "\\d+".r.findAllIn(line).map(_.toInt).toList.runtimeChecked match
         case x :: y :: z :: Nil => (x, y, z)
     }.toList)
 
   def solve2(input: String): Int =
     val cubes = input.linesIterator.map { line =>
-      "\\d+".r.findAllIn(line).map(_.toInt).toList match
+      "\\d+".r.findAllIn(line).map(_.toInt).toList.runtimeChecked match
         case x :: y :: z :: Nil => (x, y, z)
     }.toList
     val minX = cubes.map((x, _, _) => x).min - 1

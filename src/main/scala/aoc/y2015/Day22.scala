@@ -21,7 +21,7 @@ object Day22:
   final private case class GameState(cooldowns: Map[EffectOverTime, Int], character: Character, boss: Boss)
 
   def solve(input: String): Int =
-    val boss = input.linesIterator.toList match
+    val boss = input.linesIterator.toList.runtimeChecked match
       case s"Hit Points: $hp" :: s"Damage: $damage" :: Nil => Boss(hp.toInt, damage.toInt)
 
     val atom = new AtomicInteger(Int.MaxValue)
@@ -84,7 +84,7 @@ object Day22:
     duel(true, 0, GameState(Map.empty, Character(50, 500), boss)).min
 
   def solve2(input: String): Int =
-    val boss = input.linesIterator.toList match
+    val boss = input.linesIterator.toList.runtimeChecked match
       case s"Hit Points: $hp" :: s"Damage: $damage" :: Nil => Boss(hp.toInt, damage.toInt)
 
     val atom = new AtomicInteger(Int.MaxValue)

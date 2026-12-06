@@ -2,7 +2,7 @@ package aoc.y2020
 
 object Day13:
   def solve(input: String): Int =
-    input.linesIterator.toList match
+    input.linesIterator.toList.runtimeChecked match
       case ts :: buses :: Nil =>
         val (bus, minTs) = buses
           .split(',')
@@ -16,7 +16,7 @@ object Day13:
         bus * (minTs - ts.toInt)
 
   def solve2(input: String): Option[Long] =
-    input.linesIterator.toList match
+    input.linesIterator.toList.runtimeChecked match
       case _ :: buses :: Nil =>
         val parsedBusses = buses.split(',').flatMap(_.toLongOption)
         val res          = buses.split(',').zipWithIndex.flatMap((b, i) => b.toLongOption.map(_ - i))

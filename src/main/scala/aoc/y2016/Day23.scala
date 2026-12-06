@@ -38,7 +38,7 @@ object Day23:
           runProgram(
             instructions.updated(
               n,
-              instructions(n) match
+              instructions(n).runtimeChecked match
                 case Inc(reg)              => Dec(reg)
                 case Dec(reg)              => Inc(reg)
                 case Tgl(reg)              => Inc(reg)

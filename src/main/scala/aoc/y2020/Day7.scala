@@ -2,7 +2,7 @@ package aoc.y2020
 
 object Day7:
   private def parseLine(line: String): (String, List[(Int, String)]) =
-    line.split(" contain ").toList match
+    line.split(" contain ").toList.runtimeChecked match
       case bags :: "no other bags." :: Nil => bags.substring(0, bags.lastIndexOf(' ')) -> Nil
       case bags :: contains :: Nil         =>
         bags.substring(0, bags.lastIndexOf(' ')) ->

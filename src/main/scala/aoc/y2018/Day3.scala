@@ -5,7 +5,7 @@ object Day3:
   final private case class Claim(id: Int, h1: Int, v1: Int, h2: Int, v2: Int)
 
   private def parseLine(line: String): Claim =
-    "\\d+".r.findAllIn(line).map(_.toInt).toList match
+    "\\d+".r.findAllIn(line).map(_.toInt).toList.runtimeChecked match
       case id :: h1 :: v1 :: h2 :: v2 :: Nil => Claim(id, h1, v1, h2, v2)
 
   private def fabric(input: String): Map[Coord, Set[Int]] =

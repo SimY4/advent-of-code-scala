@@ -16,7 +16,7 @@ object Day12 extends Input(2017, 12):
   def solve(input: String): Int =
     val map = input.linesIterator
       .map: line =>
-        "\\d+".r.findAllIn(line).map(_.toInt).toList match
+        "\\d+".r.findAllIn(line).map(_.toInt).toList.runtimeChecked match
           case i :: is => i -> is
       .toMap
 
@@ -36,7 +36,7 @@ object Day12 extends Input(2017, 12):
   def solve2(input: String): Int =
     val map = input.linesIterator
       .map: line =>
-        "\\d+".r.findAllIn(line).map(_.toInt).toList match
+        "\\d+".r.findAllIn(line).map(_.toInt).toList.runtimeChecked match
           case i :: is => i -> is
       .toMap
     val grs = groups(map)

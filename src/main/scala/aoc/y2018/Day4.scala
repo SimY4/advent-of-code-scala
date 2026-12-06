@@ -35,7 +35,7 @@ object Day4:
       current: Int = -1,
       schedule: Map[Int, List[SleepSchedule]] = Map.empty
     ): Map[Int, List[SleepSchedule]] =
-      records match
+      records.runtimeChecked match
         case Nil                                                      => schedule
         case Record(_, BeginsDuty(d)) :: rs                           => loop(rs, d, schedule)
         case Record(start, FallsAsleep) :: Record(end, WakesUp) :: rs =>

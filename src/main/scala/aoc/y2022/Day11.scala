@@ -10,7 +10,7 @@ object Day11:
     override def toString = items.mkString(", ")
 
   private def parse(input: String): Monkey =
-    input.linesIterator.toList match
+    input.linesIterator.toList.runtimeChecked match
       case s"Monkey $id:" ::
           s"  Starting items: $items" ::
           s"  Operation: new = $opX $op $opY" ::

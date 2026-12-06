@@ -14,7 +14,7 @@ object Day4:
   import PasswordField.*
 
   private def passportField(field: String): PasswordField =
-    field.split(':').toList match
+    field.split(':').toList.runtimeChecked match
       case "byr" :: _ :: Nil => BirthYear(1920)
       case "iyr" :: _ :: Nil => IssueYear(2010)
       case "eyr" :: _ :: Nil => ExpirationYear(2020)

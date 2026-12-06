@@ -22,7 +22,7 @@ object Day5:
         .substring(input.indexOf("\n\n") + 2)
         .linesIterator
         .map: line =>
-          "\\d+".r.findAllIn(line).map(_.toInt).toList match
+          "\\d+".r.findAllIn(line).map(_.toInt).toList.runtimeChecked match
             case qty :: from :: to :: Nil => Move(qty, from - 1, to - 1)
         .toVector
     )

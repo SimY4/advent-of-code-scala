@@ -28,7 +28,7 @@ object Day10:
 
     val points = input.linesIterator
       .map: line =>
-        "-?\\d+".r.findAllIn(line).map(_.toLong).toList match
+        "-?\\d+".r.findAllIn(line).map(_.toLong).toList.runtimeChecked match
           case x :: y :: vx :: vy :: Nil => Point(Coord(x, y), Coord(vx, vy))
       .toList
     Iterator
@@ -43,7 +43,7 @@ object Day10:
   def solve2(input: String): Int =
     val points = input.linesIterator
       .map: line =>
-        "-?\\d+".r.findAllIn(line).map(_.toLong).toList match
+        "-?\\d+".r.findAllIn(line).map(_.toLong).toList.runtimeChecked match
           case x :: y :: vx :: vy :: Nil => Point(Coord(x, y), Coord(vx, vy))
       .toList
     LazyList

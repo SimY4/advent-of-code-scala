@@ -12,10 +12,8 @@ object Day3:
       coord  <- coords
       xcoord <- coords
       if coord.y == xcoord.y && coord.x < xcoord.x
-      ycoord <- coords
-      if ycoord.x == coord.x && ycoord.y - coord.y == xcoord.x - coord.x
-      xycoord <- coords
-      if xycoord.x == xcoord.x && xycoord.y == ycoord.y
+      ycoord <- coords.find(ycoord => ycoord.x == coord.x && ycoord.y - coord.y == xcoord.x - coord.x)
+      if coords.exists(xycoord => xycoord.x == xcoord.x && xycoord.y == ycoord.y)
     yield 1).size
 
   def solve2(input: String): Int =
@@ -28,14 +26,13 @@ object Day3:
       coord  <- coords
       xcoord <- coords
       if coord.y <= xcoord.y && coord.x < xcoord.x
-      ycoord <- coords
-      if ycoord.x <= coord.x && coord.y < ycoord.y
-      if ycoord.y - coord.y == xcoord.x - coord.x && coord.x - ycoord.x == xcoord.y - coord.y
-      xycoord <- coords
-      if xycoord.x == ycoord.x + xcoord.x - coord.x && xycoord.y == xcoord.y + ycoord.y - coord.y
+      ycoord <- coords.find: ycoord =>
+        ycoord.x <= coord.x && coord.y < ycoord.y && ycoord.y - coord.y == xcoord.x - coord.x && coord.x - ycoord.x == xcoord.y - coord.y
+      if coords.exists: xycoord =>
+        xycoord.x == ycoord.x + xcoord.x - coord.x && xycoord.y == xcoord.y + ycoord.y - coord.y
     yield 1).size
 
-  val input: String              =
+  val input: String =
     """.................................#..................#........................#......#.#...#.#.......................................#........
       |.........#...............#...............#.........................................#....#........#.........#.............#...................
       |.........#.........................#.......#.............#.#.............##.........................#.........#........#..#..................

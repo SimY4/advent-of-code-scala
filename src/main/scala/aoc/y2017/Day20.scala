@@ -8,7 +8,7 @@ object Day20 extends Input(2017, 20):
   private case class Particle(p: Vector, v: Vector, a: Vector)
 
   private def parseLine(line: String): Particle =
-    "-?\\d+".r.findAllIn(line).map(_.toDouble).toList match
+    "-?\\d+".r.findAllIn(line).map(_.toDouble).toList.runtimeChecked match
       case px :: py :: pz :: vx :: vy :: vz :: ax :: ay :: az :: Nil =>
         Particle(Vector(px, py, pz), Vector(vx, vy, vz), Vector(ax, ay, az))
 

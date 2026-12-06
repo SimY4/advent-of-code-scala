@@ -14,7 +14,7 @@ object Day19:
   private val ruleParser: Parser[Rule] = (span(_.isDigit).map(_.toInt) <* literal(": ") <*> orParser).map(Rule(_, _))
 
   def solve(input: String): Int =
-    input.split(System.lineSeparator * 2).toList match
+    input.split(System.lineSeparator * 2).toList.runtimeChecked match
       case rules :: inputs :: Nil =>
         val rulesMap = rules.linesIterator
           .map(ruleParser.run)
@@ -45,7 +45,7 @@ object Day19:
           .count(regex.matches)
 
   def solve2(input: String): Int =
-    input.split(System.lineSeparator * 2).toList match
+    input.split(System.lineSeparator * 2).toList.runtimeChecked match
       case rules :: inputs :: Nil =>
         val rulesMap = rules.linesIterator
           .map(ruleParser.run)

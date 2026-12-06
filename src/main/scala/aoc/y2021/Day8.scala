@@ -3,14 +3,14 @@ package aoc.y2021
 object Day8:
   def solve(input: String): Int =
     val parsedInput = input.linesIterator
-      .map(_.split(" \\| ").map(_.split(" ").toList).toList match
+      .map(_.split(" \\| ").map(_.split(" ").toList).toList.runtimeChecked match
         case i :: o :: Nil => (i, o))
       .toVector
     parsedInput.flatMap((_, output) => output).count(d => Set(2, 3, 4, 7).contains(d.length))
 
   def solve2(input: String): Int =
     val parsedInput = input.linesIterator
-      .map(_.split(" \\| ").map(_.split(" ").map(_.toSet).toList).toList match
+      .map(_.split(" \\| ").map(_.split(" ").map(_.toSet).toList).toList.runtimeChecked match
         case i :: o :: Nil => (i, o))
       .toVector
     parsedInput

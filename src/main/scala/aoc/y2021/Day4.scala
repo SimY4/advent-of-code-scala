@@ -4,7 +4,7 @@ object Day4:
   private case class State(n: Int, crossed: Boolean = false)
 
   def solve(input: String): Int =
-    val (numbers, boards) = input.split(System.lineSeparator * 2).toVector match
+    val (numbers, boards) = input.split(System.lineSeparator * 2).toVector.runtimeChecked match
       case Vector(numbers, boards*) =>
         numbers.split(',').map(_.toInt).toVector ->
           boards.map(_.linesIterator.map("\\d+".r.findAllIn(_).map(i => State(i.toInt)).toArray).toArray).toVector
@@ -22,7 +22,7 @@ object Day4:
       .head
 
   def solve2(input: String): Option[Int] =
-    val (numbers, boards) = input.split(System.lineSeparator * 2).toVector match
+    val (numbers, boards) = input.split(System.lineSeparator * 2).toVector.runtimeChecked match
       case Vector(numbers, boards*) =>
         numbers.split(',').map(_.toInt).toVector ->
           boards.map(_.linesIterator.map("\\d+".r.findAllIn(_).map(i => State(i.toInt)).toArray).toArray).toVector

@@ -3,7 +3,7 @@ package y2025
 
 object Day5 extends Input(2025, 5):
   def solve(input: String): Int =
-    val rangeStrings :: ids :: Nil = input.split(System.lineSeparator() * 2).toList
+    val rangeStrings :: ids :: Nil = input.split(System.lineSeparator() * 2).toList.runtimeChecked
 
     val ranges = rangeStrings.linesIterator
       .map:

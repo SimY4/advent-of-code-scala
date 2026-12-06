@@ -13,7 +13,7 @@ object Day15:
 
   def solve(input: String, y: Long = 2000000L): Int =
     val map = input.linesIterator.map { line =>
-      "-?\\d+".r.findAllIn(line).toList match
+      "-?\\d+".r.findAllIn(line).toList.runtimeChecked match
         case sx :: sy :: cbx :: cby :: Nil =>
           Coord(sx.toLong, sy.toLong) -> Coord(cbx.toLong, cby.toLong)
     }.toVector
@@ -23,7 +23,7 @@ object Day15:
 
   def solve2(input: String, searchArea: Long = 4000000L): Long =
     val map = input.linesIterator.map { line =>
-      "-?\\d+".r.findAllIn(line).toList match
+      "-?\\d+".r.findAllIn(line).toList.runtimeChecked match
         case sx :: sy :: cbx :: cby :: Nil =>
           Coord(sx.toLong, sy.toLong) -> Coord(cbx.toLong, cby.toLong)
     }.toVector

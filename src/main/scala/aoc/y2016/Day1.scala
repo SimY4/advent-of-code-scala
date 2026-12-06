@@ -6,7 +6,7 @@ object Day1:
 
   private def navigate(direction: Direction, instruction: String): (Direction & HV, List[Direction & HV]) =
     val steps         = instruction.tail.toInt
-    val nextDirection = (instruction.head, direction) match
+    val nextDirection = (instruction.head, direction).runtimeChecked match
       case ('R', Up)    => Right
       case ('R', Right) => Down
       case ('R', Down)  => Left

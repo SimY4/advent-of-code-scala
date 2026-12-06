@@ -9,7 +9,7 @@ object Day8:
 
   private def parse(input: String): Node =
     val nums                                      = input.split(" ").map(_.toInt).toList
-    def child(list: List[Int]): (Node, List[Int]) = list match
+    def child(list: List[Int]): (Node, List[Int]) = list.runtimeChecked match
       case num_ch :: num_meta :: rest =>
         val (children, r) = LazyList
           .iterate(Vector.empty[Node] -> rest): (children, tail) =>

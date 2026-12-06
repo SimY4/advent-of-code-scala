@@ -44,7 +44,7 @@ object Day21:
       p1Strikes <= p2Strikes
 
   def solve(input: String): Int =
-    val boss = input.linesIterator.toList match
+    val boss = input.linesIterator.toList.runtimeChecked match
       case s"Hit Points: $hp" :: s"Damage: $damage" :: s"Armor: $armor" :: Nil =>
         Character(hp.toInt, damage.toInt, armor.toInt)
 
@@ -68,7 +68,7 @@ object Day21:
     yield weapon.cost + ar.fold(0)(_.cost) + rngs.map(_.cost).sum).min
 
   def solve2(input: String): Int =
-    val boss = input.linesIterator.toList match
+    val boss = input.linesIterator.toList.runtimeChecked match
       case s"Hit Points: $hp" :: s"Damage: $damage" :: s"Armor: $armor" :: Nil =>
         Character(hp.toInt, damage.toInt, armor.toInt)
 

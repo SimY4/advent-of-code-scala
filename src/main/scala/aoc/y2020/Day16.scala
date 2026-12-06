@@ -12,7 +12,7 @@ object Day16:
         Rule(name, List(Range(r1s.toInt, r1e.toInt), Range(r2s.toInt, r2e.toInt)))
 
   def solve(input: String): Int =
-    input.split(System.lineSeparator * 2).toList match
+    input.split(System.lineSeparator * 2).toList.runtimeChecked match
       case rules :: _ :: nearbyTickets :: Nil =>
         val parsedRules = rules.linesIterator.map(parseRule).toList
         nearbyTickets.linesIterator
@@ -22,7 +22,7 @@ object Day16:
           .sum
 
   def solve2(input: String): Long =
-    input.split(System.lineSeparator * 2).toList match
+    input.split(System.lineSeparator * 2).toList.runtimeChecked match
       case rules :: ticket :: nearbyTickets :: Nil =>
         val parsedRules  = rules.linesIterator.map(parseRule).toSet
         val parsedTicket = ticket

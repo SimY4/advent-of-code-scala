@@ -2,7 +2,7 @@ package aoc.y2024
 
 object Day5:
   def solve(input: String): Int =
-    val fst :: snd :: Nil = input.split(System.lineSeparator * 2, 2).toList
+    val fst :: snd :: Nil = input.split(System.lineSeparator * 2, 2).toList.runtimeChecked
     val rules             = fst.linesIterator
       .map:
         case s"$f|$s" => f -> s
@@ -19,7 +19,7 @@ object Day5:
       .sum
 
   def solve2(input: String): Int =
-    val fst :: snd :: Nil = input.split(System.lineSeparator * 2, 2).toList
+    val fst :: snd :: Nil = input.split(System.lineSeparator * 2, 2).toList.runtimeChecked
     val rules             = fst.linesIterator
       .map:
         case s"$f|$s" => f -> s
