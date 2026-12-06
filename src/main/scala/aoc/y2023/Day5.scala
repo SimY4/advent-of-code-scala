@@ -15,20 +15,20 @@ object Day5:
   final private case class Map(source: String, dest: String, ranges: Vector[(Range, Long)])
 
   private def parse(input: String): (List[Long], Vector[Map]) =
-    input.split("\\n\\n").toList match
+    input.split("\\n\\n").toList.runtimeChecked match
       case seeds :: maps =>
         (
           "\\d+".r.findAllIn(seeds).map(_.toLong).toList,
           maps
             .map: map =>
-              map.linesIterator.toList match
+              map.linesIterator.toList.runtimeChecked match
                 case s"$source-to-$dest map:" :: ranges =>
                   Map(
                     source,
                     dest,
                     ranges
                       .map: range =>
-                        "\\d+".r.findAllIn(range).map(_.toLong).toList match
+                        "\\d+".r.findAllIn(range).map(_.toLong).toList.runtimeChecked match
                           case dst :: src :: len :: Nil => (Range(src, src + len), dst)
                       .toVector
                   )

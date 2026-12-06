@@ -5,7 +5,7 @@ import scala.annotation.tailrec
 
 object Day8:
   private def parse(input: String): (Vector[Direction], Map[String, (String, String)]) =
-    input.split("\\n\\n").toList match
+    input.split("\\n\\n").toList.runtimeChecked match
       case directions :: network :: Nil =>
         (
           directions

@@ -16,7 +16,7 @@ object Day13:
         case s"fold along $c=$n" => c -> n.toLong
       .next()
 
-    fold
+    fold.runtimeChecked
       .match
         case ("x", x) =>
           dots.collect:

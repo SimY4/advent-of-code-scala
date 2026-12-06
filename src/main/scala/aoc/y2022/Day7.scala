@@ -11,7 +11,7 @@ object Day7:
     case CD(dir: String)
 
   private def parse(command: String): Output =
-    command.linesIterator.toList match
+    command.linesIterator.toList.runtimeChecked match
       case "ls" :: output =>
         Output.LS(output.map:
           case s"dir $name"   => LS.Dir(name)
